@@ -35,6 +35,10 @@ export default function ListeIncidents() {
         <Link className="bouton bouton--principal" to="/incidents/nouveau">
           + Signaler un incident
         </Link>
+        
+        <a className="bouton" href="/api/incidents/export" download>
+          Exporter CSV
+        </a>
       </div>
 
       <div className="barre-filtres">
