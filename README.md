@@ -40,6 +40,7 @@ donc codée en dur dans le frontend.
 | `/` | Liste des locaux | Affiche tous les locaux |
 | `/locaux/:localId/postes` | Postes d'un local | Liste des postes d'un local sélectionné |
 | `/incidents` | Liste des incidents | Avec filtres par statut et priorité |
+| `/statistiques` | Statistiques | Incidents ouverts par local, délai moyen de résolution et poste le plus signalé |
 | `/incidents/nouveau` | Signaler un incident | Formulaire de création |
 | `/incidents/:id` | Détail d'un incident | Détails + changement de statut |
 

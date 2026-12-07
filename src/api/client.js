@@ -26,7 +26,8 @@ async function appel(chemin, options = {}) {
 }
 
 export const api = {
-  // Locaux
+  obtenirStatistiques: () => appel('/statistiques'),
+
   listerLocaux: () => appel('/locaux'),
   trouverLocal: (id) => appel(`/locaux/${id}`),
 

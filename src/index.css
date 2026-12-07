@@ -96,6 +96,17 @@ body {
   gap: var(--espacement);
 }
 
+.resume-statistiques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacement);
+  margin: 1.5rem 0;
+}
+
+.resume-statistiques p {
+  margin-bottom: 0;
+}
+
 .carte {
   background-color: var(--couleur-surface);
   border: 1px solid var(--couleur-bordure);
