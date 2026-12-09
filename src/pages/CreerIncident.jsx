@@ -9,7 +9,6 @@ export default function CreerIncident() {
   const [description, setDescription] = useState('');
   const [priorite, setPriorite] = useState('MOYENNE');
   const [posteId, setPosteId] = useState('');
-  const [technicienAssigne, setTechnicienAssigne] = useState('');
   const [erreur, setErreur] = useState(null);
   const [enCours, setEnCours] = useState(false);
 
@@ -33,7 +32,6 @@ export default function CreerIncident() {
         description,
         priorite,
         posteId: Number(posteId),
-        technicienAssigne: technicienAssigne || null,
       });
       navigate(`/incidents/${incident.id}`);
     } catch (e) {
@@ -79,14 +77,9 @@ export default function CreerIncident() {
           </select>
         </label>
 
-        <label>
-          Technicien assigné (optionnel)
-          <input
-            type="text"
-            value={technicienAssigne}
-            onChange={(e) => setTechnicienAssigne(e.target.value)}
-          />
-        </label>
+        <p className="etat-info">
+          L’attribution du technicien sera faite automatiquement selon la charge active.
+        </p>
 
         <button type="submit" className="bouton bouton--principal" disabled={enCours}>
           {enCours ? 'Envoi…' : 'Signaler l’incident'}
