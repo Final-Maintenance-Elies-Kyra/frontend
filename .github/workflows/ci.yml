@@ -1,4 +1,4 @@
-name: Build and Push Docker Image
+name: Frontend CI
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-push:
+  validate-and-publish:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -17,8 +17,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Build frontend
+        run: npm run build
+
       - name: Log in to GHCR
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -35,7 +50,9 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          push: ${{ github.event_name != 'pull_request' }}
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          build-args: |
+            APP_VERSION=${{ github.sha }}
           tags: |
             ghcr.io/${{ env.OWNER_LC }}/incidents-labo-frontend:latest
             ghcr.io/${{ env.OWNER_LC }}/incidents-labo-frontend:${{ github.sha }}
