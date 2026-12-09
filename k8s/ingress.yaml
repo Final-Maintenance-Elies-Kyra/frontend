@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: incidents-frontend-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: incidents-elies-kyra.northcentralus.cloudapp.azure.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: incidents-frontend-service
+                port:
+                  number: 8080
