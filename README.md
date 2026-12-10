@@ -36,10 +36,10 @@ docker run --rm -p 8081:8080 incidents-labo-frontend:1.0.0
 L'interface est ensuite disponible sur `http://localhost:8081`. L'image utilise la configuration Nginx
 par défaut; dans Kubernetes, l'Ingress route `/api` vers le backend.
 
-Sur GitHub, le workflow `.github/workflows/ci.yml` exécute `npm run lint` et `npm run build`, puis
-construit l'image sur les pull requests vers `main`. Une pull request construit l'image pour valider
-le Dockerfile, mais ne la publie pas. La publication sur GHCR a lieu uniquement après un push sur
-`main`, avec les tags `latest` et le SHA du commit.
+Sur GitHub, le workflow `.github/workflows/ci.yml` exécute `npm run lint` et `npm run build`, construit
+l'image puis la scanne avec Trivy. Le scan échoue en présence de vulnérabilités HIGH ou CRITICAL, ce qui
+bloque la publication. Une pull request construit et scanne l'image sans la publier. La publication sur
+GHCR a lieu uniquement après un push sur `main`, avec les tags `latest` et le SHA du commit.
 
 ## Structure
 
