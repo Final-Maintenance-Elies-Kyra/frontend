@@ -97,7 +97,7 @@ export default function DetailIncident() {
         <dt>Signalé le</dt>
         <dd>{dateFormatee}</dd>
         <dt>Technicien assigné</dt>
-        <dd>{incident.technicienAssigne || 'Aucun'}</dd>
+        <dd>{incident.technicienAssigne || 'Aucun technicien disponible'}</dd>
       </dl>
 
       <div className="actions-statut">

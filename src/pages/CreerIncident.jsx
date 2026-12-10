@@ -82,6 +82,10 @@ export default function CreerIncident() {
           </select>
         </label>
 
+        <p className="etat-info">
+          L’attribution du technicien sera faite automatiquement selon la charge active.
+        </p>
+
         <button type="submit" className="bouton bouton--principal" disabled={enCours}>
           {enCours ? 'Envoi…' : 'Signaler l’incident'}
         </button>
