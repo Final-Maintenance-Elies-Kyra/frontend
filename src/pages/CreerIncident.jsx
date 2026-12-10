@@ -22,6 +22,11 @@ export default function CreerIncident() {
   async function soumettre(evenement) {
     evenement.preventDefault();
     setErreur(null);
+    const descriptionPropre = description.trim();
+    if (descriptionPropre.length < 10) {
+      setErreur('Décrivez le problème avec au moins 10 caractères.');
+      return;
+    }
     if (!posteId) {
       setErreur('Veuillez sélectionner un poste.');
       return;
@@ -29,7 +34,7 @@ export default function CreerIncident() {
     setEnCours(true);
     try {
       const incident = await api.creerIncident({
-        description,
+        description: descriptionPropre,
         priorite,
         posteId: Number(posteId),
       });
@@ -62,7 +67,7 @@ export default function CreerIncident() {
             <option value="">— Sélectionner un poste —</option>
             {postes.map((poste) => (
               <option key={poste.id} value={poste.id}>
-                Poste {poste.numero} ({poste.etat})
+                {poste.numero} ({poste.etat})
               </option>
             ))}
           </select>

@@ -1,5 +1,10 @@
 export default function Chargement() {
-  return <p className="etat-info">Chargement…</p>;
+  return (
+    <div className="etat-chargement" role="status" aria-live="polite">
+      <span className="etat-chargement__spinner" aria-hidden="true" />
+      <span>Chargement…</span>
+    </div>
+  );
 }
 
 export function MessageErreur({ message }) {

@@ -16,6 +16,7 @@ export default function Statistiques() {
   if (!statistiques) return <Chargement />;
 
   const { tempsMoyenResolutionHeures, postePlusSignale, incidentsOuvertsParLocal } = statistiques;
+  const locaux = incidentsOuvertsParLocal || [];
 
   return (
     <section>
@@ -45,7 +46,7 @@ export default function Statistiques() {
 
       <h2>Incidents ouverts par local</h2>
       <ul className="liste-cartes">
-        {incidentsOuvertsParLocal.map((local) => (
+        {locaux.map((local) => (
           <li key={local.localId} className="carte">
             <h2>{local.nomLocal}</h2>
             <p>{local.nombreIncidentsOuverts} incident(s) ouvert(s)</p>
