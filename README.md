@@ -111,8 +111,3 @@ helm upgrade incidents-frontend helm/incidents-frontend --set image.tag=v2 --ato
 L'interface utilise le nom LaboCare, une navigation dédiée, une palette turquoise et ambre, des cartes
 adaptatives et des styles de focus clavier. Le détail des changements fonctionnels et visuels, ainsi
 que l'historique de livraison, se trouve dans [CHANGELOG.md](./CHANGELOG.md).
-
-## État du build
-
-<!-- Remplacez OWNER/REPO par l'organisation et le dépôt réels de votre équipe -->
-![Frontend CI](https://github.com/OWNER/REPO/actions/workflows/frontend-ci.yml/badge.svg)
