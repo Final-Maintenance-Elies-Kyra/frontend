@@ -41,6 +41,22 @@ l'image puis la scanne avec Trivy. Le scan échoue en présence de vulnérabilit
 bloque la publication. Une pull request construit et scanne l'image sans la publier. La publication sur
 GHCR a lieu uniquement après un push sur `main`, avec les tags `latest` et le SHA du commit.
 
+## Déployer sur Kubernetes
+
+Les manifestes autonomes sont dans `k8s/`. Depuis `frontend/`, appliquez-les avec :
+
+```bash
+kubectl apply -f k8s/
+```
+
+Le chart Helm `helm/incidents-frontend` configure le dépôt et le tag de l'image, le nombre de réplicas,
+le type et le port du Service, ainsi que la classe et l'hôte de l'Ingress :
+
+```bash
+helm install incidents-frontend helm/incidents-frontend
+helm upgrade incidents-frontend helm/incidents-frontend --set image.tag=v2 --atomic
+```
+
 ## Structure
 
 | Dossier | Rôle |
