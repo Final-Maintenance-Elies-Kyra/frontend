@@ -1,7 +1,26 @@
-# incidents-labo-api — Frontend
+# LaboCare — Frontend
 
-Interface React (Vite) permettant de consulter les locaux et postes, signaler des incidents et suivre
-leur résolution. Elle consomme l'API REST du dossier `backend/` (aucune donnée simulée/mockée).
+Interface React (Vite) de suivi des locaux, des postes informatiques et des incidents. Elle consomme
+l'API REST du projet backend; les données affichées proviennent de cette API.
+
+## Fonctionnalités
+
+- Parcourir les locaux et les postes informatiques associés.
+- Signaler un incident avec une description, une priorité et un poste. La description est nettoyée
+  avant envoi et doit contenir au moins 10 caractères.
+- Filtrer les incidents par statut et priorité, consulter leur détail et faire évoluer leur statut.
+- Exporter la liste des incidents au format CSV.
+- Consulter les statistiques : incidents ouverts par local, temps moyen de résolution et poste le plus
+  signalé.
+- Afficher le technicien renvoyé par l'API sur le détail d'un incident et permettre une affectation
+  manuelle depuis ce détail. Lors de la création, le technicien est attribué automatiquement par le
+  backend selon la charge active; le formulaire ne demande donc pas de technicien.
+- Utiliser une interface responsive avec la marque LaboCare, des libellés lisibles, des états de
+  chargement et d'erreur, ainsi qu'une page 404.
+
+L'assignation automatique est une règle métier du backend, configurée par `assignation.techniciens`.
+Les incidents existants ne sont pas réassignés automatiquement; l'affectation automatique s'applique
+aux nouvelles créations.
 
 ## Démarrer le projet
 
@@ -41,6 +60,15 @@ l'image puis la scanne avec Trivy. Le scan échoue en présence de vulnérabilit
 bloque la publication. Une pull request construit et scanne l'image sans la publier. La publication sur
 GHCR a lieu uniquement après un push sur `main`, avec les tags `latest` et le SHA du commit.
 
+## Vérification locale
+
+```bash
+npm run lint
+npm run build
+```
+
+Le projet ne définit pas de commande de tests automatisés frontend pour le moment.
+
 ## Déployer sur Kubernetes
 
 Les manifestes autonomes sont dans `k8s/`. Depuis `frontend/`, appliquez-les avec :
@@ -62,9 +90,9 @@ helm upgrade incidents-frontend helm/incidents-frontend --set image.tag=v2 --ato
 | Dossier | Rôle |
 |---|---|
 | `src/api` | Client HTTP centralisé (`fetch`) vers l'API REST |
-| `src/pages` | Les 5 pages de l'application |
+| `src/pages` | Les vues Locaux, Postes, Incidents, Détail, Création, Statistiques et 404 |
 | `src/components` | Composants réutilisables (navigation, états de chargement/erreur) |
-| `src/index.css` | Variables de thème et styles globaux — personnalisez-les pour votre identité visuelle |
+| `src/index.css` | Identité visuelle, thème, mise en page responsive et styles globaux |
 
 ## Pages
 
@@ -75,15 +103,11 @@ helm upgrade incidents-frontend helm/incidents-frontend --set image.tag=v2 --ato
 | `/incidents` | Liste des incidents | Avec filtres par statut et priorité |
 | `/statistiques` | Statistiques | Incidents ouverts par local, délai moyen de résolution et poste le plus signalé |
 | `/incidents/nouveau` | Signaler un incident | Formulaire de création |
-| `/incidents/:id` | Détail d'un incident | Détails + changement de statut |
+| `/incidents/:id` | Détail d'un incident | Détails, changement de statut et affectation du technicien |
+| Autre URL | Page introuvable | Page 404 avec retour aux locaux |
 
-## Personnalisation attendue
+## Identité de l'interface
 
-Ce code de base est volontairement simple et **sans bogue injecté** : votre équipe doit se l'approprier
-en retravaillant la mise en page, les composants, la navigation et l'identité visuelle (logo, nom,
-palette) — voir `ENONCE_PROJET.md` pour les exigences précises.
-
-## État du build
-
-<!-- Remplacez OWNER/REPO par l'organisation et le dépôt réels de votre équipe -->
-![Frontend CI](https://github.com/OWNER/REPO/actions/workflows/frontend-ci.yml/badge.svg)
+L'interface utilise le nom LaboCare, une navigation dédiée, une palette turquoise et ambre, des cartes
+adaptatives et des styles de focus clavier. Le détail des changements fonctionnels et visuels, ainsi
+que l'historique de livraison, se trouve dans [CHANGELOG.md](./CHANGELOG.md).
