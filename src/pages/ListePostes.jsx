@@ -31,7 +31,7 @@ export default function ListePostes() {
       <ul className="liste-cartes">
         {postes.map((poste) => (
           <li key={poste.id} className="carte">
-            <h2>Poste {poste.numero}</h2>
+            <h2>{poste.numero}</h2>
             <p className={`badge badge--${poste.etat === 'HORS_SERVICE' ? 'danger' : 'succes'}`}>
               {poste.etat}
             </p>
