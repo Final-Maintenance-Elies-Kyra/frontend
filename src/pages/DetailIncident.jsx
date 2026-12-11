@@ -24,8 +24,10 @@ export default function DetailIncident() {
   const [erreur, setErreur] = useState(null);
   const [technicien, setTechnicien] = useState('');
   const [enCours, setEnCours] = useState(false);
+  const [historique, setHistorique] = useState([]);
 
   const charger = useCallback(() => {
+    api.historiqueIncident(id).then(setHistorique).catch(() => setHistorique([]));
     api
       .trouverIncident(id)
       .then((incidentCharge) => {
@@ -46,6 +48,7 @@ export default function DetailIncident() {
     try {
       const miseAJour = await api.changerStatutIncident(id, nouveauStatut);
       setIncident(miseAJour);
+      setHistorique(await api.historiqueIncident(id));
     } catch (e) {
       setErreur({ id, message: e.message });
     } finally {
@@ -61,6 +64,7 @@ export default function DetailIncident() {
     try {
       const miseAJour = await api.assignerTechnicien(id, technicien.trim());
       setIncident(miseAJour);
+      setHistorique(await api.historiqueIncident(id));
       setTechnicien('');
     } catch (e) {
       setErreur({ id, message: e.message });
@@ -126,6 +130,20 @@ export default function DetailIncident() {
           Assigner
         </button>
       </form>
+
+      <h2>Historique des statuts</h2>
+      {historique.length === 0 ? (
+        <p>Aucun changement de statut.</p>
+      ) : (
+        <ul>
+          {historique.map((changement, index) => (
+            <li key={index}>
+              {LIBELLES_STATUTS[changement.ancienStatut]} → {LIBELLES_STATUTS[changement.nouveauStatut]}
+              {' — '}{new Date(changement.date).toLocaleString('fr-CA')}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
