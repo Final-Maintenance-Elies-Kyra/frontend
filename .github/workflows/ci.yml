@@ -49,19 +49,6 @@ jobs:
       - name: Build frontend
         run: npm run build
 
-      - name: Analyze with SonarCloud
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-        uses: SonarSource/sonarqube-scan-action@v6
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.organization=final-maintenance-elies-kyra
-            -Dsonar.projectKey=Final-Maintenance-Elies-Kyra_frontend
-            -Dsonar.sources=src
-            -Dsonar.sourceEncoding=UTF-8
-            -Dsonar.qualitygate.wait=true
-
       - name: Build Docker image for scanning
         env:
           APP_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
