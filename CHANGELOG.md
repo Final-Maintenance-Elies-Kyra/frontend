@@ -3,6 +3,13 @@
 Historique des changements frontend, établi à partir des commits présents dans l'historique du projet.
 Les dates et références ci-dessous indiquent les commits qui ont introduit chaque changement.
 
+## 2026-12-13 — CI et releases
+
+- Ajout de releases frontend autonomes sur tag SemVer, sans imposer le même numéro de version au backend.
+- Ajout de l'analyse SonarCloud, du badge CI et de la publication/release automatique sur tag SemVer.
+- Les images GHCR de release portent désormais le tag SemVer en plus du SHA et de `latest`; les
+  configurations de déploiement utilisent une version précise par défaut.
+
 ## 2026-12-10 — Refonte de l'interface (`a1900ed`)
 
 ### Ajouté

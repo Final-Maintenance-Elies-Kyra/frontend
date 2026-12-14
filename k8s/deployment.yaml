@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: incidents-frontend
-          image: ghcr.io/final-maintenance-elies-kyra/incidents-labo-frontend:latest
+          image: ghcr.io/final-maintenance-elies-kyra/incidents-labo-frontend:v1.1.0
           ports:
             - containerPort: 8080
