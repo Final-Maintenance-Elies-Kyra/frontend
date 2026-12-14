@@ -19,24 +19,31 @@ async function traiterReponse(reponse) {
 
 async function appel(chemin, options = {}) {
   const reponse = await fetch(`${BASE_URL}${chemin}`, {
-    headers: { 'Content-Type': 'application/json' },
     ...options,
+    headers: {
+      Accept: 'application/json',
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...options.headers,
+    },
   });
   return traiterReponse(reponse);
 }
 
 export const api = {
-  // Locaux
+  obtenirStatistiques: () => appel('/statistiques'),
+
   listerLocaux: () => appel('/locaux'),
   trouverLocal: (id) => appel(`/locaux/${id}`),
 
   // Postes
-  listerPostes: (localId) => appel(localId ? `/postes?localId=${localId}` : '/postes'),
+  listerPostes: (localId) =>
+    appel(localId ? `/postes?localId=${encodeURIComponent(localId)}` : '/postes'),
   trouverPoste: (id) => appel(`/postes/${id}`),
 
   // Incidents
   listerIncidents: () => appel('/incidents'),
   trouverIncident: (id) => appel(`/incidents/${id}`),
+  historiqueIncident: (id) => appel(`/incidents/${id}/historique`),
   creerIncident: (donnees) =>
     appel('/incidents', { method: 'POST', body: JSON.stringify(donnees) }),
   changerStatutIncident: (id, statut) =>

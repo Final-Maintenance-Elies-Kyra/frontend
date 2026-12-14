@@ -5,6 +5,8 @@ import ListePostes from './pages/ListePostes';
 import ListeIncidents from './pages/ListeIncidents';
 import CreerIncident from './pages/CreerIncident';
 import DetailIncident from './pages/DetailIncident';
+import Statistiques from './pages/Statistiques';
+import PageIntrouvable from './pages/PageIntrouvable';
 
 export default function App() {
   return (
@@ -15,8 +17,10 @@ export default function App() {
           <Route path="/" element={<ListeLocaux />} />
           <Route path="/locaux/:localId/postes" element={<ListePostes />} />
           <Route path="/incidents" element={<ListeIncidents />} />
+          <Route path="/statistiques" element={<Statistiques />} />
           <Route path="/incidents/nouveau" element={<CreerIncident />} />
           <Route path="/incidents/:id" element={<DetailIncident />} />
+          <Route path="*" element={<PageIntrouvable />} />
         </Routes>
       </main>
     </div>

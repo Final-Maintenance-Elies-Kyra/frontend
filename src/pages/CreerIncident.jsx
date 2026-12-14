@@ -9,7 +9,6 @@ export default function CreerIncident() {
   const [description, setDescription] = useState('');
   const [priorite, setPriorite] = useState('MOYENNE');
   const [posteId, setPosteId] = useState('');
-  const [technicienAssigne, setTechnicienAssigne] = useState('');
   const [erreur, setErreur] = useState(null);
   const [enCours, setEnCours] = useState(false);
 
@@ -23,6 +22,11 @@ export default function CreerIncident() {
   async function soumettre(evenement) {
     evenement.preventDefault();
     setErreur(null);
+    const descriptionPropre = description.trim();
+    if (descriptionPropre.length < 10) {
+      setErreur('Décrivez le problème avec au moins 10 caractères.');
+      return;
+    }
     if (!posteId) {
       setErreur('Veuillez sélectionner un poste.');
       return;
@@ -30,10 +34,9 @@ export default function CreerIncident() {
     setEnCours(true);
     try {
       const incident = await api.creerIncident({
-        description,
+        description: descriptionPropre,
         priorite,
         posteId: Number(posteId),
-        technicienAssigne: technicienAssigne || null,
       });
       navigate(`/incidents/${incident.id}`);
     } catch (e) {
@@ -64,7 +67,7 @@ export default function CreerIncident() {
             <option value="">— Sélectionner un poste —</option>
             {postes.map((poste) => (
               <option key={poste.id} value={poste.id}>
-                Poste {poste.numero} ({poste.etat})
+                {poste.numero} ({poste.etat})
               </option>
             ))}
           </select>
@@ -79,14 +82,9 @@ export default function CreerIncident() {
           </select>
         </label>
 
-        <label>
-          Technicien assigné (optionnel)
-          <input
-            type="text"
-            value={technicienAssigne}
-            onChange={(e) => setTechnicienAssigne(e.target.value)}
-          />
-        </label>
+        <p className="etat-info">
+          L’attribution du technicien sera faite automatiquement selon la charge active.
+        </p>
 
         <button type="submit" className="bouton bouton--principal" disabled={enCours}>
           {enCours ? 'Envoi…' : 'Signaler l’incident'}

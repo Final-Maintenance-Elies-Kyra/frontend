@@ -3,6 +3,20 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import Chargement, { MessageErreur } from '../components/EtatsAffichage';
 
+const LIBELLES_STATUTS = {
+  OUVERT: 'Ouvert',
+  ASSIGNE: 'Assigné',
+  EN_COURS: 'En cours',
+  RESOLU: 'Résolu',
+  FERME: 'Fermé',
+};
+
+const LIBELLES_PRIORITES = {
+  HAUTE: 'Haute',
+  MOYENNE: 'Moyenne',
+  BASSE: 'Basse',
+};
+
 export default function ListeIncidents() {
   const [incidents, setIncidents] = useState(null);
   const [erreur, setErreur] = useState(null);
@@ -32,9 +46,14 @@ export default function ListeIncidents() {
     <section>
       <div className="entete-page">
         <h1>Incidents</h1>
-        <Link className="bouton bouton--principal" to="/incidents/nouveau">
+        <div className="entete-page__actions">
+          <Link className="bouton bouton--principal" to="/incidents/nouveau">
           + Signaler un incident
-        </Link>
+          </Link>
+          <a className="bouton" href="/api/incidents/export" download>
+            Exporter CSV
+          </a>
+        </div>
       </div>
 
       <div className="barre-filtres">
@@ -42,20 +61,18 @@ export default function ListeIncidents() {
           Statut
           <select value={filtreStatut} onChange={(e) => setFiltreStatut(e.target.value)}>
             <option value="TOUS">Tous</option>
-            <option value="OUVERT">Ouvert</option>
-            <option value="ASSIGNE">Assigné</option>
-            <option value="EN_COURS">En cours</option>
-            <option value="RESOLU">Résolu</option>
-            <option value="FERME">Fermé</option>
+            {['OUVERT', 'ASSIGNE', 'EN_COURS', 'RESOLU', 'FERME'].map((statut) => (
+              <option key={statut} value={statut}>{LIBELLES_STATUTS[statut]}</option>
+            ))}
           </select>
         </label>
         <label>
           Priorité
           <select value={filtrePriorite} onChange={(e) => setFiltrePriorite(e.target.value)}>
             <option value="TOUTES">Toutes</option>
-            <option value="HAUTE">Haute</option>
-            <option value="MOYENNE">Moyenne</option>
-            <option value="BASSE">Basse</option>
+            {['HAUTE', 'MOYENNE', 'BASSE'].map((priorite) => (
+              <option key={priorite} value={priorite}>{LIBELLES_PRIORITES[priorite]}</option>
+            ))}
           </select>
         </label>
       </div>
@@ -71,9 +88,9 @@ export default function ListeIncidents() {
               <h2>{incident.description}</h2>
               <p>
                 <span className={`badge badge--priorite-${incident.priorite?.toLowerCase()}`}>
-                  {incident.priorite}
+                  {LIBELLES_PRIORITES[incident.priorite] || incident.priorite || 'Non définie'}
                 </span>{' '}
-                <span className="badge">{incident.statut}</span>
+                <span className="badge">{LIBELLES_STATUTS[incident.statut] || incident.statut || 'Inconnu'}</span>
               </p>
             </Link>
           </li>

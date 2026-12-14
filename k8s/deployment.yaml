@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: incidents-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: incidents-frontend
+  template:
+    metadata:
+      labels:
+        app: incidents-frontend
+    spec:
+      containers:
+        - name: incidents-frontend
+          image: ghcr.io/final-maintenance-elies-kyra/incidents-labo-frontend:v1.1.0
+          ports:
+            - containerPort: 8080

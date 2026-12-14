@@ -1,0 +1,13 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/final-maintenance-elies-kyra/incidents-labo-frontend
+  tag: v1.1.0
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  className: nginx
+  host: incidents-elies-kyra.northcentralus.cloudapp.azure.com
